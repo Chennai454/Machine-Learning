@@ -1,0 +1,30 @@
+25
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+
+data = load_breast_cancer()
+X = data.data
+y = data.target
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.3)
+
+acc=[]
+k_values=range(1,15)
+
+for k in k_values:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train,y_train)
+    acc.append(accuracy_score(y_test,model.predict(X_test)))
+
+plt.plot(k_values,acc)
+plt.xlabel("K Value")
+plt.ylabel("Accuracy")
+plt.show()

@@ -1,0 +1,20 @@
+import pandas as pd
+import numpy as np
+data = {
+    'Student': ['Alice', 'Bob', 'Charlie', 'David', 'Eva'],
+    'Marks': [85, 42, 78, 90, 33],
+    'Attendance': [95, 80, 85, 90, 75]
+}
+df = pd.DataFrame(data)
+print("a. DataFrame:\n", df)
+print("\n   Column Names:", df.columns.tolist())
+print("\nb. First 3 Rows:\n", df.head(3))
+print("\n   Last 2 Rows:\n", df.tail(2))
+print("\n   Shape (Rows, Columns):", df.shape)
+high_scorers = df[df['Marks'] > 70]
+print("\nc. Students with Marks > 70:\n", high_scorers)
+df['Result'] = np.where(df['Marks'] >= 50, 'Pass', 'Fail')
+print("\nd. DataFrame with Result:\n", df)
+df.to_csv('student_data.csv', index=False)
+df_loaded = pd.read_csv('student_data.csv')
+print("\ne. DataFrame read from CSV:\n", df_loaded)

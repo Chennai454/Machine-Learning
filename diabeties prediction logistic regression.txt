@@ -1,0 +1,30 @@
+24
+
+from sklearn.datasets import load_diabetes
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import classification_report,confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+data = load_diabetes()
+X = data.data
+y = (data.target > data.target.mean()).astype(int)
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.3)
+
+model = LogisticRegression(max_iter=500)
+model.fit(X_train,y_train)
+y_pred = model.predict(X_test)
+
+print(classification_report(y_test,y_pred))
+
+cm = confusion_matrix(y_test,y_pred)
+sns.heatmap(cm,annot=True,fmt='d')
+plt.title("Confusion Matrix")
+plt.show()
